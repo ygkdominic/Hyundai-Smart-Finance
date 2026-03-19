@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3월, 현대자동차 가장 합리적으로 구매하는 법</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f0f2f7;--white:#fff;--navy:#002c5f;--blue:#0064b4;--teal:#00b894;--red:#c0392b;--orange:#e67e22;--purple:#7c5cbf;--muted:#7a8499;--border:#dde3ec;--surface2:#f7f9fc;--shadow:0 2px 12px rgba(0,44,95,.07)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:#1a1e2e;font-family:'Noto Sans KR',sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+.hd{background:var(--navy);height:54px;display:flex;align-items:center;padding:0 24px;position:sticky;top:0;z-index:100;box-shadow:0 2px 16px rgba(0,0,0,.22)}
+.hd-inner{max-width:1120px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between}
+.hd-title{font-size:14px;font-weight:900;color:#fff;letter-spacing:-.01em;line-height:1.3}
+.hd-title small{display:block;font-size:9px;font-weight:400;color:rgba(255,255,255,.4);letter-spacing:.12em;font-family:'DM Mono',monospace;margin-top:1px}
+.hd-badge{font-size:9px;font-family:'DM Mono',monospace;color:rgba(255,255,255,.45);letter-spacing:.1em;background:rgba(255,255,255,.07);padding:4px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.12)}
+.hero{background:linear-gradient(140deg,#002040 0%,#002c5f 40%,#004a8f 100%);padding:36px 24px 42px;overflow:hidden;position:relative}
+.hero::after{content:'';position:absolute;right:-60px;bottom:-80px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(0,170,210,.15) 0%,transparent 65%);pointer-events:none}
+.hero-inner{max-width:1120px;margin:0 auto;position:relative;z-index:1}
+.hero-month{display:inline-block;font-size:10px;font-family:'DM Mono',monospace;letter-spacing:.18em;color:#4fc3f7;background:rgba(0,100,180,.18);border:1px solid rgba(79,195,247,.3);padding:4px 13px;border-radius:20px;margin-bottom:12px}
+.hero h1{font-size:clamp(20px,4vw,36px);font-weight:900;color:#fff;line-height:1.25;letter-spacing:-.02em;margin-bottom:8px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#4fc3f7,#81d4fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:13px;color:rgba(255,255,255,.55);max-width:540px;line-height:1.75;font-weight:300}
+.wrap{max-width:1120px;margin:0 auto;padding:22px 20px 70px}
+.sc{background:var(--white);border-radius:16px;padding:20px 22px;margin-bottom:14px;box-shadow:var(--shadow)}
+.sc-hd{font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;font-family:'DM Mono',monospace;margin-bottom:12px}
+.sn{display:inline-block;font-size:9px;font-family:'DM Mono',monospace;font-weight:800;letter-spacing:.1em;background:var(--navy);color:#fff;padding:3px 9px;border-radius:10px;margin-right:7px;vertical-align:middle}
+.car-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.car-tab{padding:7px 14px;border-radius:50px;border:1.5px solid var(--border);background:var(--surface2);font-size:11.5px;font-weight:700;color:var(--muted);cursor:pointer;transition:all .15s;user-select:none;line-height:1.35;text-align:center}
+.car-tab .cp{font-size:9.5px;font-weight:400;opacity:.6;display:block}
+.car-tab:hover{border-color:var(--blue);color:var(--navy)}
+.car-tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.cfg-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:4px}
+@media(max-width:580px){.cfg-grid{grid-template-columns:1fr}}
+.cfg-lbl{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.cfg-lbl .tag{font-size:9px;background:var(--navy);color:#fff;padding:2px 7px;border-radius:10px;font-family:'DM Mono',monospace}
+.trim-list,.opt-list{display:flex;flex-direction:column;gap:5px;max-height:220px;overflow-y:auto}
+.trim-row{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:9px;border:1.5px solid var(--border);cursor:pointer;transition:all .15s;gap:8px}
+.trim-row:hover{border-color:var(--blue);background:#f0f8ff}
+.trim-row.active{border-color:var(--navy);background:#e8f0fb}
+.trim-row .tn{font-size:11.5px;font-weight:700;color:var(--navy)}
+.trim-row .tp{font-size:11px;color:var(--orange);font-weight:800;font-family:'DM Mono',monospace;white-space:nowrap}
+.opt-row{display:flex;justify-content:space-between;align-items:flex-start;padding:8px 12px;border-radius:9px;border:1.5px solid var(--border);cursor:pointer;transition:all .15s;gap:8px}
+.opt-row:hover{border-color:var(--blue);background:#f0f8ff}
+.opt-row.selected{border-color:var(--blue);background:#e8f4ff}
+.opt-row .on{font-size:11px;font-weight:600;color:var(--navy);flex:1;line-height:1.4}
+.opt-row .op{font-size:11px;color:var(--orange);font-weight:800;font-family:'DM Mono',monospace;white-space:nowrap}
+.opt-empty{font-size:12px;color:var(--muted);padding:14px 0;text-align:center;font-style:italic}
+.price-bar{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,var(--navy) 0%,#003f80 100%);border-radius:12px;padding:14px 20px;margin-top:14px;flex-wrap:wrap;gap:10px}
+.pb-item{text-align:center}
+.pb-lbl{font-size:9px;color:rgba(255,255,255,.5);letter-spacing:.09em;text-transform:uppercase;font-family:'DM Mono',monospace;margin-bottom:3px}
+.pb-val{font-size:18px;font-weight:900;color:#fff;font-family:'DM Mono',monospace}
+.pb-arrow{font-size:20px;color:rgba(255,255,255,.3)}
+.pb-val.pb-total{color:#4fc3f7}
+/* SUBSIDY */
+.sub-sc{background:var(--white);border-radius:16px;padding:20px 22px;margin-bottom:14px;box-shadow:var(--shadow);display:none}
+.sub-sc.show{display:block}
+.sub-flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:14px;padding:10px 14px;background:#f0fdf4;border-radius:10px;border:1px solid #bbf7d0;font-size:11px;color:#166534;font-weight:600}
+.sub-flow .cur{background:#166534;color:#fff;padding:2px 8px;border-radius:10px}
+.sub-flow .arr{color:#86efac}
+.rg-tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+.rg-tab{padding:5px 12px;border-radius:50px;border:1.5px solid var(--border);background:var(--surface2);font-size:11px;font-weight:700;color:var(--muted);cursor:pointer;transition:all .15s;user-select:none}
+.rg-tab:hover{border-color:#059669;color:#059669}
+.rg-tab.active{background:#166534;border-color:#166534;color:#fff}
+.sub-toggle{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer;padding:6px 12px;border-radius:8px;border:1.5px solid var(--border);transition:all .15s;user-select:none;margin-bottom:12px}
+.sub-toggle.on{background:#f0fdf4;border-color:#86efac;color:#166534;font-weight:700}
+.sub-toggle .chk{width:14px;height:14px;border-radius:3px;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0}
+.sub-res{background:linear-gradient(135deg,#f0fdf4,#ecfdf5);border:1.5px solid #86efac;border-radius:12px;padding:14px 18px;margin-bottom:10px}
+.sr-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:4px}
+.sr-lbl{font-size:11px;color:#166534;font-weight:600;display:flex;align-items:center;gap:5px}
+.sr-bdg{font-size:9px;padding:1px 6px;border-radius:8px;font-family:'DM Mono',monospace}
+.sr-val{font-size:13px;font-weight:800;font-family:'DM Mono',monospace;color:#166534}
+.sr-div{height:1px;background:#86efac;margin:8px 0}
+.sr-tot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px}
+.sr-tot-lbl{font-size:12px;font-weight:800;color:#166534}
+.sr-tot-val{font-size:20px;font-weight:900;font-family:'DM Mono',monospace;color:#166534}
+.sub-bar{height:8px;border-radius:4px;background:var(--border);overflow:hidden;display:flex;gap:1px;margin:10px 0 6px}
+.sub-seg{height:100%}
+.sub-leg{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.sub-leg span{display:flex;align-items:center;gap:4px;font-size:9.5px;font-weight:700}
+.sub-leg span i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.sr-after{background:var(--navy);color:#fff;border-radius:10px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.sr-after .al{font-size:10px;opacity:.55;letter-spacing:.06em;margin-bottom:3px}
+.sr-after .av{font-size:22px;font-weight:900;font-family:'DM Mono',monospace;color:#4fc3f7}
+.sr-after .ar{text-align:right}
+.sr-after .ar .av2{font-size:18px;font-weight:900;font-family:'DM Mono',monospace;color:#fbbf24}
+.sub-note{font-size:10.5px;color:var(--muted);line-height:1.85;background:var(--surface2);border-radius:8px;padding:10px 13px;margin-top:8px}
+/* EV BASE BANNER */
+.ev-bb{display:none;margin-bottom:14px;padding:12px 16px;background:linear-gradient(135deg,#f0fdf4,#ecfdf5);border:1.5px solid #86efac;border-radius:10px}
+.ev-bb-lbl{font-size:10px;color:#166534;font-weight:700;letter-spacing:.07em;margin-bottom:4px;text-transform:uppercase;font-family:'DM Mono',monospace}
+.ev-bb-val{font-size:22px;font-weight:900;color:#059669;font-family:'DM Mono',monospace}
+.ev-bb-sub{font-size:11px;color:#166534;margin-top:3px}
+/* CONTROLS */
+.ctrl-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:560px){.ctrl-row{grid-template-columns:1fr}}
+.ctrl-lbl{font-size:11px;color:var(--muted);font-weight:700;margin-bottom:4px}
+.ctrl-val{font-size:22px;font-weight:900;color:var(--navy);font-family:'DM Mono',monospace;margin-bottom:6px}
+.ctrl-note{font-size:10px;color:var(--muted);margin-top:4px;min-height:14px}
+input[type=range]{-webkit-appearance:none;width:100%;height:4px;border-radius:2px;background:var(--border);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:var(--navy);box-shadow:0 2px 6px rgba(0,44,95,.3);transition:transform .15s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.25)}
+.period-tabs{display:flex;gap:5px;background:var(--surface2);padding:3px;border-radius:9px;width:fit-content;margin-top:6px}
+.period-tab{padding:5px 14px;border-radius:7px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;transition:all .15s;user-select:none}
+.period-tab.active{background:var(--navy);color:#fff}
+/* PROMO */
+.promo-box{border-radius:12px;padding:13px 18px;margin-bottom:14px;background:linear-gradient(135deg,#fff9e6,#fffdf5);border:1.5px solid #fde68a;display:none}
+.promo-box.on{display:block}
+.pn-ttl{font-size:12.5px;font-weight:800;color:#78350f;margin-bottom:6px;display:flex;align-items:center;gap:7px}
+.pn-item{font-size:11.5px;color:#92600a;line-height:1.85}
+.pn-item span{color:#c0392b;font-weight:700}
+/* CARDS */
+.pg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:12px;margin-bottom:14px}
+.pg-card{background:var(--white);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);border:2px solid transparent;transition:transform .18s,box-shadow .18s;cursor:pointer;position:relative}
+.pg-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,44,95,.13)}
+.pg-card.feat{border-color:#f6c90e}
+.feat-bdg{position:absolute;top:0;right:0;background:#f6c90e;color:#78350f;font-size:9px;font-weight:800;padding:4px 10px;border-radius:0 12px 0 8px;font-family:'DM Mono',monospace;letter-spacing:.05em}
+.pg-top{padding:17px 18px 12px}
+.pg-tag{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:20px;margin-bottom:4px;font-family:'DM Mono',monospace}
+.pg-official{font-size:10px;font-weight:700;color:var(--muted);margin-bottom:6px;font-style:italic}
+.pg-name{font-size:14px;font-weight:900;color:var(--navy);margin-bottom:3px;letter-spacing:-.02em}
+.pg-desc{font-size:10.5px;color:var(--muted);line-height:1.6}
+.pg-div{height:1px;background:var(--border);margin:0 18px}
+.pg-body{padding:13px 18px 16px}
+.rate-row{display:flex;align-items:baseline;gap:4px;margin-bottom:4px}
+.rate-big{font-size:28px;font-weight:900;font-family:'DM Mono',monospace}
+.rate-unit{font-size:12px;color:var(--muted)}
+.rate-note{font-size:9.5px;color:var(--muted);margin-bottom:10px;font-style:italic}
+.m-lbl{font-size:9px;font-weight:700;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;font-family:'DM Mono',monospace;margin-bottom:2px}
+.m-big{font-size:20px;font-weight:900;font-family:'DM Mono',monospace}
+.m-sub{font-size:10px;color:var(--muted);margin-top:1px;margin-bottom:8px}
+.mini-bar{height:6px;border-radius:3px;background:var(--border);overflow:hidden;display:flex;gap:1px;margin-bottom:10px}
+.mini-seg{height:100%;transition:width .4s ease}
+.drs{display:flex;flex-direction:column;gap:4px}
+.dr{display:flex;justify-content:space-between;font-size:11px;gap:6px}
+.dk{color:var(--muted)}.dv{font-weight:700}
+.dv-r{color:var(--red)}.dv-g{color:var(--teal)}.dv-o{color:var(--orange)}
+.tap-hint{margin-top:10px;padding:7px 10px;border-radius:7px;background:rgba(0,44,95,.04);border:1px dashed rgba(0,44,95,.15);font-size:9.5px;color:var(--muted);text-align:center;font-weight:700;letter-spacing:.04em}
+/* CHART */
+.chart-sc{background:var(--white);border-radius:16px;padding:20px 22px;margin-bottom:14px;box-shadow:var(--shadow)}
+.chart-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.chart-ttl{font-size:13px;font-weight:800;color:var(--navy)}
+.legend{display:flex;gap:12px;flex-wrap:wrap}
+.ld{display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--muted);font-weight:600}
+.ldot{width:9px;height:9px;border-radius:2px}
+canvas{width:100%!important;display:block}
+/* TABLE */
+table{width:100%;border-collapse:collapse}
+th{padding:9px 11px;text-align:center;font-size:10px;font-weight:700;background:var(--surface2);color:var(--muted);letter-spacing:.07em;border-bottom:2px solid var(--border);font-family:'DM Mono',monospace}
+th:first-child{text-align:left;min-width:100px}
+td{padding:9px 11px;font-size:11.5px;border-bottom:1px solid var(--border);text-align:center}
+td:first-child{text-align:left;font-weight:700;font-size:11px}
+tr:hover td{background:var(--surface2)}
+.good{color:var(--teal);font-weight:700}.bad{color:var(--red)}.mid{color:var(--orange);font-weight:600}
+.disc{font-size:10.5px;color:var(--muted);line-height:1.9;padding:13px 16px;background:var(--surface2);border-radius:10px;border:1px solid var(--border)}
+/* MODAL */
+.mbg{display:none;position:fixed;inset:0;z-index:300;background:rgba(5,15,35,.6);backdrop-filter:blur(7px);align-items:flex-end;justify-content:center}
+.mbg.open{display:flex}
+.modal{background:var(--white);border-radius:24px 24px 0 0;width:100%;max-width:600px;padding:0 0 env(safe-area-inset-bottom,16px);max-height:94vh;overflow-y:auto;animation:slideUp .28s cubic-bezier(.22,1,.36,1)}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.m-handle{width:40px;height:4px;background:#dde3ec;border-radius:2px;margin:14px auto 0}
+.m-hdr{padding:16px 22px 12px;border-bottom:1px solid var(--border);position:relative}
+.m-ttl{font-size:16px;font-weight:900;color:var(--navy)}
+.m-official{font-size:10.5px;color:var(--muted);font-style:italic;margin-top:1px}
+.m-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.m-close{position:absolute;top:14px;right:16px;width:28px;height:28px;border-radius:50%;background:var(--border);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted)}
+.m-body{padding:16px 22px 24px}
+/* Total pill */
+.total-pill{background:var(--navy);color:#fff;border-radius:12px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.tp-l .lbl{font-size:10px;opacity:.55;letter-spacing:.07em}.tp-l .val{font-size:28px;font-weight:900;font-family:'DM Mono',monospace;line-height:1}
+.tp-l .val-sub{font-size:10px;opacity:.5;margin-top:3px}
+.tp-r{text-align:right}.tp-r .lbl{font-size:10px;opacity:.55;letter-spacing:.07em}.tp-r .val{font-size:17px;font-weight:900;font-family:'DM Mono',monospace}.tp-r .sub{font-size:10px;opacity:.4;margin-top:2px}
+/* Labeled stack bar */
+.blk-ttl{font-size:11px;font-weight:800;color:var(--navy);margin-bottom:8px;letter-spacing:.04em}
+.stack-wrap{margin-bottom:14px}
+.stack{height:38px;border-radius:10px;display:flex;overflow:hidden;margin-bottom:6px}
+.ss{height:100%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;overflow:hidden;white-space:nowrap;min-width:0;transition:width .4s cubic-bezier(.22,1,.36,1)}
+.ss span{padding:0 5px;overflow:hidden;text-overflow:ellipsis}
+.stack-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:5px}
+.sl-item{display:flex;flex-direction:column;padding:7px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface2)}
+.sl-top{display:flex;align-items:center;gap:5px;margin-bottom:3px}
+.sl-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+.sl-name{font-size:10px;color:var(--muted);font-weight:600}
+.sl-pct{font-size:9px;color:var(--muted);margin-left:auto;font-family:'DM Mono',monospace}
+.sl-amt{font-size:13px;font-weight:900;font-family:'DM Mono',monospace}
+/* In-modal controls */
+.m-ctrl-box{background:linear-gradient(135deg,#f8fafc,#f0f4fa);border:1.5px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.m-ctrl-ttl{font-size:10px;font-weight:800;color:var(--navy);letter-spacing:.1em;text-transform:uppercase;font-family:'DM Mono',monospace;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.m-ctrl-ttl span{font-size:9px;background:var(--navy);color:#fff;padding:2px 7px;border-radius:8px}
+.m-ctrl-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:480px){.m-ctrl-row{grid-template-columns:1fr}}
+.m-ctrl-item label{font-size:10px;color:var(--muted);font-weight:700;display:block;margin-bottom:4px}
+.m-ctrl-item .val{font-size:18px;font-weight:900;color:var(--navy);font-family:'DM Mono',monospace;margin-bottom:5px}
+.m-ctrl-item .note{font-size:10px;color:var(--muted);margin-top:3px}
+input.m-range{-webkit-appearance:none;width:100%;height:4px;border-radius:2px;background:var(--border);outline:none;cursor:pointer}
+input.m-range::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--navy);box-shadow:0 2px 5px rgba(0,44,95,.3);transition:transform .15s}
+input.m-range::-webkit-slider-thumb:hover{transform:scale(1.25)}
+.m-period-tabs{display:flex;gap:4px;background:rgba(0,44,95,.06);padding:3px;border-radius:8px;width:fit-content;margin-top:4px}
+.m-ptab{padding:5px 13px;border-radius:6px;font-size:11px;font-weight:700;color:var(--muted);cursor:pointer;transition:all .15s;user-select:none}
+.m-ptab.active{background:var(--navy);color:#fff}
+/* Donut + table */
+.donut-wrap{display:flex;align-items:center;gap:20px;margin-bottom:16px;flex-wrap:wrap}
+.donut-svg{flex-shrink:0}
+.dl{flex:1;min-width:170px}
+.dl-row{display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);gap:8px}
+.dl-row:last-child{border-bottom:none}
+.dl-left{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600}
+.dl-dot{width:9px;height:9px;border-radius:2px;flex-shrink:0}
+.dl-pct{font-size:10px;color:var(--muted)}
+.dl-val{font-size:12px;font-weight:800;font-family:'DM Mono',monospace}
+.tl-ttl{font-size:11px;font-weight:800;color:var(--navy);margin:14px 0 8px;letter-spacing:.04em}
+.tl-row{display:flex;align-items:stretch}
+.tl-l{width:64px;padding:7px 10px 7px 0;text-align:right;font-size:9.5px;font-family:'DM Mono',monospace;color:var(--muted);flex-shrink:0;display:flex;align-items:center;justify-content:flex-end}
+.tl-line{width:2px;background:var(--border);position:relative;flex-shrink:0}
+.tl-dot{width:9px;height:9px;border-radius:50%;position:absolute;left:50%;transform:translateX(-50%);top:50%;margin-top:-4.5px;border:2px solid #fff;z-index:1}
+.tl-r{padding:6px 0 6px 14px;flex:1}
+.tl-lbl{font-size:12px;font-weight:700}
+.tl-desc{font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.5}
+.tl-amt{font-size:12px;font-weight:800;font-family:'DM Mono',monospace;margin-top:3px}
+.smart-tip{background:linear-gradient(135deg,#eef6ff,#f0fafa);border:1px solid #c8e6f5;border-radius:9px;padding:11px 14px;margin-top:14px;font-size:11.5px;line-height:1.7;color:#1a3a5c}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.sc,.sub-sc,.promo-box,.pg-grid,.chart-sc{animation:fadeUp .4s ease both}
+</style>
+</head>
+<body>
+<div class="hd"><div class="hd-inner">
+  <div class="hd-title">현대자동차 스마트 구매 가이드<small>HYUNDAI MOTOR · SMART FINANCE SIMULATOR</small></div>
+  <div class="hd-badge">현대자동차 경남지역본부</div>
+</div></div>
+
+<div class="hero"><div class="hero-inner">
+  <div class="hero-month">2026년 3월</div>
+  <h1>현대자동차,<br><em>가장 합리적으로</em> 구매하는 법</h1>
+  <p>차종 · 트림 · 옵션 선택 → 전기차는 경남 지역 보조금 차감 → 실구매가 기준 금융 비교. 실제 구매 순서 그대로 따라가세요.</p>
+</div></div>
+
+<div class="wrap">
+
+<div class="sc">
+  <div class="sc-hd"><span class="sn">STEP 1</span>차종 선택</div>
+  <div class="car-tabs" id="carTabs">
+    <div class="car-tab active" data-id="ioniq5">아이오닉 5 EV<span class="cp">4,740만~</span></div>
+    <div class="car-tab" data-id="ioniq6">아이오닉 6 EV<span class="cp">4,856만~</span></div>
+    <div class="car-tab" data-id="ioniq9">아이오닉 9 EV<span class="cp">7,200만~</span></div>
+    <div class="car-tab" data-id="konaev">코나 EV<span class="cp">3,836만~</span></div>
+    <div class="car-tab" data-id="nexo">디 올 뉴 넥쏘<span class="cp">6,950만~</span></div>
+    <div class="car-tab" data-id="santafe">싼타페 HEV<span class="cp">4,108만~</span></div>
+    <div class="car-tab" data-id="grandeur">그랜저 HEV<span class="cp">4,354만~</span></div>
+    <div class="car-tab" data-id="tucson">투싼 HEV<span class="cp">3,270만~</span></div>
+    <div class="car-tab" data-id="avante">아반떼<span class="cp">2,034만~</span></div>
+  </div>
+</div>
+
+<div class="sc">
+  <div class="sc-hd"><span class="sn">STEP 2</span>트림 &amp; 옵션 선택 <span id="typeTag" style="font-size:10px;color:var(--orange);font-weight:800;margin-left:4px"></span></div>
+  <div class="cfg-grid">
+    <div>
+      <div class="cfg-lbl">트림 선택 <span class="tag" id="trimCount"></span></div>
+      <div class="trim-list" id="trimList"></div>
+    </div>
+    <div>
+      <div class="cfg-lbl">선택 가능 옵션 <span id="optNote" style="font-size:10px;color:var(--blue);font-weight:600"></span></div>
+      <div class="opt-list" id="optList"></div>
+    </div>
+  </div>
+  <div class="price-bar">
+    <div class="pb-item"><div class="pb-lbl">트림 기본가</div><div class="pb-val" id="pbTrim">—</div></div>
+    <div class="pb-arrow">+</div>
+    <div class="pb-item"><div class="pb-lbl">선택 옵션</div><div class="pb-val" id="pbOpt">—</div></div>
+    <div class="pb-arrow">=</div>
+    <div class="pb-item"><div class="pb-lbl" id="pbTotalLbl">최종 차량가</div><div class="pb-val pb-total" id="pbTotal">—</div></div>
+  </div>
+</div>
+
+<!-- STEP 3: EV 전용 보조금 -->
+<div class="sub-sc" id="subSc">
+  <div class="sc-hd"><span class="sn">STEP 3</span>전기차 보조금 확인 — 경남 지역별 실구매가</div>
+  <div class="sub-flow">
+    <span>차종·트림 선택</span><span class="arr">→</span>
+    <span class="cur">⚡ 보조금 차감</span><span class="arr">→</span>
+    <span>실구매가 확정</span><span class="arr">→</span>
+    <span>금융 조건 설정</span><span class="arr">→</span>
+    <span>프로그램 비교</span>
+    <span style="margin-left:6px;font-size:10px;color:#4ade80">실제 전기차 구매 순서</span>
+  </div>
+  <div class="sc-hd" style="margin-bottom:8px">시·군 선택</div>
+  <div class="rg-tabs" id="rgTabs"></div>
+  <div class="sub-toggle" id="convToggle" onclick="toggleConvert()">
+    <div class="chk" id="convChk"></div>
+    내연차 전환지원금 +100만원 (3년↑ 내연차 폐차·매각 후 구매 시)
+  </div>
+  <div id="subResult"></div>
+</div>
+
+<!-- STEP 3(HEV)/STEP 4(EV): 금융 조건 -->
+<div class="sc">
+  <div class="sc-hd" id="finLbl"><span class="sn">STEP 3</span>금융 조건</div>
+  <div class="ev-bb" id="evBB">
+    <div class="ev-bb-lbl">금융 계산 기준가 — 보조금 적용 후 실구매가</div>
+    <div class="ev-bb-val" id="evBBVal">—</div>
+    <div class="ev-bb-sub" id="evBBSub">이 금액 기준으로 선수금·월납입금을 계산합니다</div>
+  </div>
+  <div class="ctrl-row">
+    <div>
+      <div class="ctrl-lbl">선수금 / 보증금 비율</div>
+      <div class="ctrl-val" id="downDisp">20%</div>
+      <input type="range" id="downSlider" min="0" max="50" step="5" value="20">
+      <div class="ctrl-note" id="downNote"></div>
+    </div>
+    <div>
+      <div class="ctrl-lbl">할부 / 리스 기간</div>
+      <div class="period-tabs" id="periodTabs">
+        <div class="period-tab active" data-m="36">36개월</div>
+        <div class="period-tab" data-m="48">48개월</div>
+        <div class="period-tab" data-m="60">60개월</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="promo-box" id="promoBox">
+  <div class="pn-ttl">🎯 <span id="pnTitle"></span></div>
+  <div id="pnBody"></div>
+</div>
+
+<div class="sc-hd" style="margin-bottom:10px;padding:0 2px">금융 프로그램 비교 — 카드 터치 시 월 납입금 구성 상세</div>
+<div class="pg-grid" id="pgGrid"></div>
+
+<div class="chart-sc">
+  <div class="chart-hd">
+    <div class="chart-ttl">월 납입금 한눈에 비교</div>
+    <div class="legend" id="legend"></div>
+  </div>
+  <canvas id="chart" height="180"></canvas>
+</div>
+
+<div class="sc">
+  <div class="sc-hd" style="margin-bottom:12px">금융 프로그램 특성 비교</div>
+  <div style="overflow-x:auto"><table>
+    <thead><tr><th>항목</th><th>모빌리티<br>표준형 할부</th><th>모빌리티<br>유예형 할부</th><th>현대캐피탈<br>금융리스</th><th>현대캐피탈<br>장기렌터카</th></tr></thead>
+    <tbody>
+      <tr><td>공식 상품명</td><td style="font-size:10px">모빌리티 표준형 할부</td><td style="font-size:10px">모빌리티 유예형 할부<br>(차량반납 유예형)</td><td style="font-size:10px">현대캐피탈 금융리스</td><td style="font-size:10px">현대캐피탈 장기렌터카</td></tr>
+      <tr><td>차량 소유권</td><td class="good">본인 명의</td><td class="good">본인 명의</td><td class="mid">리스사(현대캐피탈)</td><td class="mid">렌트사(현대캐피탈)</td></tr>
+      <tr><td>번호판</td><td class="good">일반(숫자)</td><td class="good">일반(숫자)</td><td class="good">일반(숫자)</td><td class="mid">렌트(하·허·호)</td></tr>
+      <tr><td>월납입 수준</td><td>중간</td><td class="good">최저 ★</td><td class="good">낮음</td><td>중간</td></tr>
+      <tr><td>만기 처리</td><td class="good">자동 소유</td><td>반납·재할부·상환</td><td>인수·반납 선택</td><td class="good">반납→신차교체</td></tr>
+      <tr><td>현대카드 조건</td><td class="bad">선수금 전액(1%↑)</td><td class="bad">선수금 전액(1%↑)</td><td class="good">불필요</td><td class="good">불필요</td></tr>
+      <tr><td>사업자 비용처리</td><td class="bad">불가</td><td class="bad">불가</td><td class="good">리스료 전액</td><td class="good">렌트료 전액</td></tr>
+      <tr><td>자동차세·보험</td><td class="bad">별도</td><td class="bad">별도</td><td class="bad">별도</td><td class="good">렌트료에 포함</td></tr>
+      <tr><td>중도 해지</td><td class="good">중도상환 가능</td><td class="mid">위약금 발생</td><td class="bad">위약금 높음</td><td class="bad">위약금 발생</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="disc">
+  <strong>※ 출처 · 유의사항:</strong> 2026년 3월 현대자동차 판매조건표 기준. 금융상품: 「모빌리티 표준형/유예형 할부」·「현대캐피탈 금융리스」·「현대캐피탈 장기렌터카」. 국비 보조금: 2026 EV누리집(ev.or.kr) 공시 기준. 경남 지방비는 2025년 수준 추정 — 실제 확정액은 ev.or.kr 또는 해당 시·군 환경부서 확인 필수. <strong>정확한 견적: 현대자동차 지점 또는 현대캐피탈 1800-3500</strong>
+</div>
+</div>
+
+<div class="mbg" id="mbg" onclick="closeMBG(event)">
+  <div class="modal">
+    <div class="m-handle"></div>
+    <div class="m-hdr">
+      <div class="m-ttl" id="mTitle"></div>
+      <div class="m-official" id="mOfficial"></div>
+      <div class="m-sub" id="mSub"></div>
+      <button class="m-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="m-body">
+      <!-- 상단 요약 pill (실시간 갱신) -->
+      <div class="total-pill" id="mPill"></div>
+      <!-- 모달 내 조건 조절 컨트롤 -->
+      <div class="m-ctrl-box">
+        <div class="m-ctrl-ttl"><span>조건 조절</span>선수금·기간 변경 시 즉시 재계산</div>
+        <div class="m-ctrl-row">
+          <div class="m-ctrl-item">
+            <label>선수금 / 보증금 비율</label>
+            <div class="val" id="mDownDisp">20%</div>
+            <input type="range" class="m-range" id="mDownSlider" min="0" max="50" step="5" value="20" oninput="mCtrlChange()">
+            <div class="note" id="mDownNote"></div>
+          </div>
+          <div class="m-ctrl-item">
+            <label>할부 / 리스 기간</label>
+            <div class="m-period-tabs" id="mPeriodTabs">
+              <div class="m-ptab active" data-m="36" onclick="mPeriodChange(this)">36개월</div>
+              <div class="m-ptab" data-m="48" onclick="mPeriodChange(this)">48개월</div>
+              <div class="m-ptab" data-m="60" onclick="mPeriodChange(this)">60개월</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- 납입금 구성 (실시간 갱신) -->
+      <div id="mBreakdown"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ════════════ DATA ════════════
+const CARS={
+  ioniq5:{name:'아이오닉 5 EV',type:'EV',rates:{std:{36:4.5,48:4.6,60:4.7}},
+    trims:[
+      {name:'스탠다드 E-Value+',price:4740,opts:[{n:'파킹 어시스트 Lite 패키지',p:49},{n:'빌트인 캠 2 Plus',p:65},{n:'플레티넘 패키지 (천연가죽·BOSE·무드램프)',p:85},{n:'컴포트 I (동승석 전동시트 등)',p:35}]},
+      {name:'스탠다드 익스클루시브',price:5030,opts:[{n:'파킹 어시스트 Lite 패키지',p:49},{n:'빌트인 캠 2 Plus',p:65},{n:'플레티넘 패키지',p:85},{n:'컴포트 I',p:35},{n:'컴포트 II (전좌석 메모리+2열 열선)',p:80},{n:'프레스티지 초이스 (풀LED·서라운드뷰)',p:198}]},
+      {name:'롱레인지 E-Lite',price:5064,opts:[{n:'빌트인 캠 2 Plus',p:65},{n:'파킹 어시스트 Lite 패키지',p:49}]},
+      {name:'롱레인지 익스클루시브 2WD',price:5450,opts:[{n:'파킹 어시스트 Lite 패키지',p:49},{n:'빌트인 캠 2 Plus',p:65},{n:'플레티넘 패키지',p:85},{n:'컴포트 I',p:35},{n:'컴포트 II',p:80},{n:'프레스티지 초이스',p:198}]},
+      {name:'롱레인지 N Line 익스클루시브',price:5650,opts:[{n:'파킹 어시스트 Lite 패키지',p:49},{n:'빌트인 캠 2 Plus',p:65},{n:'플레티넘 패키지',p:85}]},
+      {name:'롱레인지 프레스티지 2WD',price:5915,opts:[{n:'비전루프',p:110},{n:'디지털 사이드미러',p:130},{n:'빌트인 캠 2 Plus',p:65},{n:'컴포트 플러스 I',p:65},{n:'컴포트 플러스 II',p:45}]},
+      {name:'롱레인지 N Line 프레스티지',price:6025,opts:[{n:'비전루프',p:110},{n:'디지털 사이드미러',p:130},{n:'빌트인 캠 2 Plus',p:65}]},
+    ],
+    promo:{title:'현대 EV 부담 Down — 차량반납 유예형 할부 (3월)',items:['모빌리티 금리 5.4% → <span>2.8%</span> / 일반 6.4% → <span>3.8%</span>','EV 재구매 고객 추가 <span>-0.5%p</span>','유예율 최대 <span>60%</span> / 월납입 약 <span>23만원~</span>','3월 계약+4월 출고 시 <span>100만원</span> 추가'],deferRate:0.60,promoRate:{36:2.8,48:2.8,60:2.8}}},
+  ioniq6:{name:'아이오닉 6 EV',type:'EV',rates:{std:{36:4.5,48:4.6,60:4.7}},
+    trims:[
+      {name:'스탠다드 E-Value+ 2WD',price:4856,opts:[{n:'빌트인 캠 2 Plus',p:65},{n:'파킹 어시스트 패키지',p:50}]},
+      {name:'스탠다드 익스클루시브 2WD',price:5095,opts:[{n:'빌트인 캠 2 Plus',p:65},{n:'파킹 어시스트 패키지',p:50},{n:'컴포트 패키지 (동승석 전동·2열 열선)',p:45}]},
+      {name:'스탠다드 프레스티지 2WD',price:5553,opts:[{n:'빌트인 캠 2 Plus',p:65},{n:'디지털 사이드미러',p:100},{n:'BOSE 프리미엄 사운드',p:75}]},
+      {name:'롱레인지 익스클루시브 2WD',price:5515,opts:[{n:'빌트인 캠 2 Plus',p:65},{n:'파킹 어시스트 패키지',p:50},{n:'컴포트 패키지',p:45}]},
+      {name:'롱레인지 익스클루시브 AWD',price:5762,opts:[{n:'빌트인 캠 2 Plus',p:65},{n:'컴포트 패키지',p:45}]},
+      {name:'롱레인지 프레스티지 2WD',price:5973,opts:[{n:'빌트인 캠 2 Plus',p:65},{n:'디지털 사이드미러',p:100},{n:'BOSE 프리미엄 사운드',p:75},{n:'블랙 에디션 패키지',p:59}]},
+      {name:'롱레인지 N Line 익스클루시브 2WD',price:5973,opts:[{n:'빌트인 캠 2 Plus',p:65},{n:'BOSE 프리미엄 사운드',p:75}]},
+    ],
+    promo:{title:'현대 EV 부담 Down — 차량반납 유예형 할부 (3월)',items:['모빌리티 금리 5.4% → <span>2.8%</span> / 일반 6.4% → <span>3.8%</span>','EV 재구매 고객 추가 <span>-0.5%p</span>','유예율 최대 <span>55%</span> / 월납입 약 <span>25만원~</span>'],deferRate:0.55,promoRate:{36:2.8,48:2.8,60:2.8}}},
+  ioniq9:{name:'아이오닉 9 EV',type:'EV',rates:{std:{36:4.5,48:4.6,60:4.7}},
+    trims:[
+      {name:'5인승 익스클루시브',price:7200,opts:[{n:'빌트인 캠 2 Plus',p:65},{n:'파킹 어시스트 패키지',p:60},{n:'BOSE 프리미엄 사운드',p:95}]},
+      {name:'5인승 프레스티지',price:7750,opts:[{n:'파노라믹 루프',p:150},{n:'빌트인 캠 2 Plus',p:65},{n:'BOSE 프리미엄 사운드',p:95},{n:'2열 릴렉션 시트',p:150}]},
+      {name:'7인승 익스클루시브',price:7400,opts:[{n:'빌트인 캠 2 Plus',p:65},{n:'파킹 어시스트 패키지',p:60},{n:'BOSE 프리미엄 사운드',p:95}]},
+      {name:'7인승 프레스티지',price:7950,opts:[{n:'파노라믹 루프',p:150},{n:'빌트인 캠 2 Plus',p:65},{n:'BOSE 프리미엄 사운드',p:95},{n:'2열 릴렉션 시트',p:150}]},
+    ],
+    promo:{title:'현대 EV 부담 Down + 올해의차 3관왕 기념 (3월)',items:['모빌리티 금리 5.4% → <span>2.8%</span> / 일반 6.4% → <span>3.8%</span>','EV 재구매 고객 추가 <span>-0.5%p</span>','유예율 최대 <span>60%</span>','3월 계약+4월 출고 시 <span>100만원</span> 추가'],deferRate:0.60,promoRate:{36:2.8,48:2.8,60:2.8}}},
+  konaev:{name:'코나 EV',type:'EV',rates:{std:{36:4.5,48:4.6,60:4.7}},
+    trims:[
+      {name:'스탠다드 E-Value+',price:3836,opts:[{n:'컴포트 초이스 (인조가죽+열선통풍)',p:65},{n:'빌트인 캠 2',p:55}]},
+      {name:'스탠다드 프리미엄',price:4019,opts:[{n:'컴포트 초이스',p:65},{n:'빌트인 캠 2',p:55},{n:'파킹 어시스트 패키지',p:55}]},
+      {name:'롱레인지 모던플러스',price:4566,opts:[{n:'빌트인 캠 2',p:55},{n:'파킹 어시스트 패키지',p:55}]},
+      {name:'롱레인지 프리미엄',price:4657,opts:[{n:'빌트인 캠 2',p:55},{n:'파킹 어시스트 패키지',p:55},{n:'컴포트 패키지 (통풍+BOSE)',p:80}]},
+      {name:'롱레인지 인스퍼레이션',price:4992,opts:[{n:'빌트인 캠 2',p:55},{n:'파노라믹 선루프',p:90},{n:'BOSE 프리미엄 사운드',p:65}]},
+    ],
+    promo:{title:'현대 EV 부담 Down — 코나 EV 3월 신규 포함',items:['모빌리티 금리 5.4% → <span>2.8%</span> / 일반 6.4% → <span>3.8%</span>','EV 재구매 고객 추가 <span>-0.5%p</span>','유예율 최대 <span>55%</span> / 월납입 약 <span>23만원~</span>'],deferRate:0.55,promoRate:{36:2.8,48:2.8,60:2.8}}},
+  nexo:{name:'디 올 뉴 넥쏘 FCEV',type:'FCEV',rates:{std:{36:5.0,48:5.1,60:5.2}},
+    trims:[
+      {name:'프리미엄',price:6950,opts:[{n:'빌트인 캠 2 Plus',p:65},{n:'파킹 어시스트 패키지',p:55}]},
+      {name:'익스클루시브',price:7450,opts:[{n:'파노라믹 선루프',p:120},{n:'빌트인 캠 2 Plus',p:65},{n:'BOSE 프리미엄 사운드',p:80},{n:'디지털 사이드미러',p:100}]},
+    ],
+    promo:{title:'2026 넥쏘 이지스타트 「넥쏘 부담 Down」 — 39개월 전용',items:['<span>39개월</span> 차량반납 유예형 할부 전용','최대 유예율 <span>45%</span> / 잔가보장율 <span>45%</span>','월납입 약 <span>28만원~</span>','수소 충전 크레딧 <span>40만원</span> 별도'],deferRate:0.45,promoRate:{36:3.5,48:3.5,60:3.5}}},
+  santafe:{name:'싼타페 HEV',type:'HEV',rates:{std:{36:5.0,48:5.1,60:5.2}},
+    trims:[
+      {name:'HEV 익스클루시브 2WD',price:4108,opts:[{n:'베스트 셀렉션 I',p:75},{n:'빌트인 캠 2 + 증강현실 내비',p:45},{n:'3열 시트 (7인승)',p:100}]},
+      {name:'HEV 익스클루시브 4WD',price:4284,opts:[{n:'베스트 셀렉션 I',p:75},{n:'빌트인 캠 2 + 증강현실 내비',p:45},{n:'3열 시트 (7인승)',p:100}]},
+      {name:'HEV 프레스티지 2WD',price:4391,opts:[{n:'베스트 셀렉션 II (HUD+디지털키)',p:90},{n:'빌트인 캠 2 + 증강현실 내비',p:45},{n:'파노라믹 선루프',p:95},{n:'3열 시트 (7인승)',p:100}]},
+      {name:'HEV 프레스티지 4WD',price:4567,opts:[{n:'베스트 셀렉션 II',p:90},{n:'빌트인 캠 2 + 증강현실 내비',p:45},{n:'파노라믹 선루프',p:95},{n:'3열 시트 (7인승)',p:100}]},
+      {name:'HEV H-Pick 4WD',price:4828,opts:[{n:'빌트인 캠 2 + 증강현실 내비',p:45},{n:'파노라믹 선루프',p:95}]},
+      {name:'HEV 캘리그래피 4WD',price:5127,opts:[{n:'빌트인 캠 2 + 증강현실 내비',p:45},{n:'파노라믹 선루프',p:95}]},
+    ],
+    promo:{title:'싼타페 유예형 할부 — 3월 유예율 65% 상향',items:['36개월 유예율 60% → <span>65%로 상향</span>','싼타페 월납입 약 <span>36만원~</span> / HEV 약 <span>39만원~</span>','Welcome Back SUV 타겟 <span>50만원</span> 추가'],deferRate:0.65,promoRate:{36:5.0,48:5.1,60:5.2}}},
+  grandeur:{name:'그랜저 HEV',type:'HEV',rates:{std:{36:5.0,48:5.1,60:5.2}},
+    trims:[
+      {name:'HEV 프리미엄',price:4354,opts:[{n:'빌트인 캠 2 + 증강현실 내비',p:45},{n:'파킹 어시스트 플러스 I',p:75}]},
+      {name:'HEV 익스클루시브',price:4843,opts:[{n:'빌트인 캠 2 + 증강현실 내비',p:45},{n:'HUD (헤드업 디스플레이)',p:55},{n:'파노라믹 선루프',p:100},{n:'파킹 어시스트 플러스 I',p:75}]},
+      {name:'HEV 아너스',price:5069,opts:[{n:'빌트인 캠 2 + 증강현실 내비',p:45},{n:'파노라믹 선루프',p:100},{n:'BOSE 프리미엄 사운드',p:90}]},
+      {name:'HEV 캘리그래피',price:5266,opts:[{n:'빌트인 캠 2 + 증강현실 내비',p:45},{n:'BOSE 프리미엄 사운드',p:90}]},
+    ],
+    promo:{title:'그랜저 무이자 할부 — 이달 특별',items:['생산월 조건 <span>200만원</span> 또는 최대 60개월 <span>무이자 할부</span> 선택','무이자 시 최대 약 <span>520만원</span> 이자 절감'],deferRate:0,promoRate:{36:0,48:0,60:0},muijai:true}},
+  tucson:{name:'투싼 HEV',type:'HEV',rates:{std:{36:5.0,48:5.1,60:5.2}},
+    trims:[
+      {name:'HEV 모던 2WD',price:3270,opts:[{n:'빌트인 캠 2 + 증강현실 내비',p:45}]},
+      {name:'HEV 프리미엄 2WD',price:3514,opts:[{n:'빌트인 캠 2 + 증강현실 내비',p:45},{n:'베스트 셀렉션 I (파킹어시스트+HUD)',p:72}]},
+      {name:'HEV 프리미엄 4WD',price:3694,opts:[{n:'빌트인 캠 2 + 증강현실 내비',p:45},{n:'베스트 셀렉션 I',p:72},{n:'베스트 셀렉션 II (전동시트 포함)',p:90}]},
+      {name:'HEV H-Pick 2WD',price:3597,opts:[{n:'빌트인 캠 2 + 증강현실 내비',p:45},{n:'빌트인 공기청정기',p:35}]},
+      {name:'HEV 인스퍼레이션 2WD',price:3861,opts:[{n:'빌트인 캠 2 + 증강현실 내비',p:45},{n:'빌트인 공기청정기',p:35}]},
+      {name:'HEV 인스퍼레이션 4WD',price:3961,opts:[{n:'빌트인 캠 2 + 증강현실 내비',p:45},{n:'빌트인 공기청정기',p:35}]},
+      {name:'HEV N Line 인스퍼레이션 2WD',price:3925,opts:[{n:'빌트인 캠 2 + 증강현실 내비',p:45},{n:'빌트인 공기청정기',p:35}]},
+    ],promo:null},
+  avante:{name:'아반떼',type:'ICE',rates:{std:{36:5.2,48:5.2,60:5.2}},
+    trims:[
+      {name:'가솔린 스마트',price:2034,opts:[{n:'스마트 패키지 (스마트키+하이패스+레인센서)',p:30}]},
+      {name:'가솔린 모던',price:2355,opts:[{n:'컴포트 패키지 (열선통풍+전동시트)',p:55},{n:'빌트인 캠 2',p:50},{n:'파킹 어시스트 패키지',p:45}]},
+      {name:'가솔린 인스퍼레이션',price:2717,opts:[{n:'컴포트 패키지',p:55},{n:'빌트인 캠 2',p:50},{n:'파킹 어시스트 패키지',p:45},{n:'선루프',p:60}]},
+      {name:'가솔린 N라인',price:2806,opts:[{n:'컴포트 패키지',p:55},{n:'빌트인 캠 2',p:50}]},
+      {name:'HEV 스마트',price:2523,opts:[{n:'스마트 패키지',p:30}]},
+      {name:'HEV 모던 라이트',price:2549,opts:[{n:'컴포트 패키지',p:55},{n:'빌트인 캠 2',p:50}]},
+      {name:'HEV 모던',price:2789,opts:[{n:'컴포트 패키지',p:55},{n:'빌트인 캠 2',p:50},{n:'파킹 어시스트 패키지',p:45}]},
+      {name:'HEV 인스퍼레이션',price:3115,opts:[{n:'컴포트 패키지',p:55},{n:'빌트인 캠 2',p:50},{n:'파킹 어시스트 패키지',p:45},{n:'선루프',p:60}]},
+    ],promo:null},
+};
+
+const NAT_SUB={
+  ioniq5:{byTrim:[500,500,567,284,284,284,284],note:'롱레인지 E-Lite 567만 / 스탠다드 500만 / 5,300만↑ 50% 적용 284만 (2026 확정)'},
+  ioniq6:{byTrim:[570,570,285,285,285,285,285],note:'5,300만 미만 570만 / 5,300만↑ 285만 50% 적용 (2026 확정)'},
+  ioniq9:{byTrim:[276,276,279,279],note:'2WD 항속형 279만 / AWD 항속형 276만 (2026 EV누리집 공시)'},
+  konaev:{byTrim:[514,514,514,514,514],note:'전 트림 5,300만 미만 → 100% 적용 514만원 (2026 확정)'},
+  nexo:{byTrim:[1850,1850],note:'수소차 별도 보조금 체계. 수소승용 국비 약 1,850만원 참고 (H2KOREA 확인 필수)'},
+};
+
+const LOCAL_SUB=[
+  {id:'changwon',name:'창원시',local:390,note:'2025년 390만원 수준 / 2026 확정 ev.or.kr 확인'},
+  {id:'gimhae',name:'김해시',local:400,note:'2025년 400만원 수준 / 2026 확정 대기'},
+  {id:'jinju',name:'진주시',local:400,note:'2025년 400만원 / 2026 확정 대기'},
+  {id:'geoje',name:'거제시',local:380,note:'2025년 380만원 / 2026 확정 대기'},
+  {id:'yangsan',name:'양산시',local:380,note:'2025년 380만원 / 2026 확정 대기'},
+  {id:'tongyeong',name:'통영시',local:380,note:'2025년 380만원 / 2026 확정 대기'},
+  {id:'sacheon',name:'사천시',local:400,note:'2025년 400만원 / 2026 확정 대기'},
+  {id:'milyang',name:'밀양시',local:420,note:'소도시 추가지원 약 420만원 추정'},
+  {id:'uiryeong',name:'의령군',local:450,note:'군 지역 추가지원 포함 추정 / 공고 확인 필수'},
+  {id:'haman',name:'함안군',local:440,note:'군 지역 추가지원 포함 추정'},
+  {id:'changnyeong',name:'창녕군',local:450,note:'군 지역 추가지원 포함 추정'},
+  {id:'goseong',name:'고성군',local:440,note:'군 지역 추가지원 포함 추정'},
+  {id:'namhae',name:'남해군',local:450,note:'도서·군 지역 추가지원 포함 추정'},
+  {id:'hadong',name:'하동군',local:450,note:'군 지역 추가지원 포함 추정'},
+  {id:'sancheong',name:'산청군',local:440,note:'군 지역 추가지원 포함 추정'},
+  {id:'hamyang',name:'함양군',local:440,note:'군 지역 추가지원 포함 추정'},
+  {id:'geochang',name:'거창군',local:440,note:'군 지역 추가지원 포함 추정'},
+  {id:'hapcheon',name:'합천군',local:440,note:'군 지역 추가지원 포함 추정'},
+];
+
+const PM={std:{official:'현대캐피탈 모빌리티 표준형 할부'},defer:{official:'현대캐피탈 모빌리티 유예형 할부 (차량반납 유예형)'},muijai:{official:'현대캐피탈 모빌리티 표준형 할부 (무이자 프로모션)'},lease:{official:'현대캐피탈 금융리스'},rent:{official:'현대캐피탈 장기렌터카'}};
+const SC={down:'#002c5f',principal:'#0077b6',interest:'#e76f51',residual:'#f4a261'};
+const PC={std:'#002c5f',defer:'#d97706',muijai:'#059669',lease:'#00b894',rent:'#7c5cbf'};
+
+// ════════════ STATE ════════════
+let S={carId:'ioniq5',trimIdx:0,opts:[],downPct:20,months:36};
+let SUB={regionId:'changwon',convert:false};
+
+// ════════════ UTILS ════════════
+const fW=v=>{const m=Math.round(v/10000);return m>=10000?`${(m/10000).toFixed(1)}억`:`${m.toLocaleString()}만`};
+const fWon=v=>`₩${fW(v)}원`;
+const fM=v=>`${Math.round(v/10000).toLocaleString()}만원`;
+const ann=(P,r,n)=>{if(P<=0)return 0;if(r===0)return P/n;const m=r/100/12;return P*m*Math.pow(1+m,n)/(Math.pow(1+m,n)-1)};
+const isEV=()=>{const t=CARS[S.carId].type;return t==='EV'||t==='FCEV'};
+
+function rawPrice(){
+  const trim=CARS[S.carId].trims[S.trimIdx];
+  return (trim.price+S.opts.reduce((a,i)=>{const o=trim.opts[i];return a+(o?o.p:0)},0))*10000;
+}
+function getNat(){const ns=NAT_SUB[S.carId];if(!ns)return 0;const a=ns.byTrim;return(a[S.trimIdx]!==undefined?a[S.trimIdx]:a[0])*10000}
+function getLoc(){const r=LOCAL_SUB.find(r=>r.id===SUB.regionId);return r?r.local*10000:0}
+function finBase(){
+  if(!isEV())return rawPrice();
+  return Math.max(rawPrice()*0.05,rawPrice()-getNat()-getLoc()-(SUB.convert?1000000:0));
+}
+
+// ════════════ SUBSIDY RENDER ════════════
+function renderRgTabs(){
+  document.getElementById('rgTabs').innerHTML=LOCAL_SUB.map(r=>
+    `<div class="rg-tab ${r.id===SUB.regionId?'active':''}" onclick="selRegion('${r.id}')">${r.name}</div>`
+  ).join('');
+}
+function selRegion(id){SUB.regionId=id;renderRgTabs();refresh()}
+function toggleConvert(){
+  SUB.convert=!SUB.convert;
+  document.getElementById('convToggle').classList.toggle('on',SUB.convert);
+  document.getElementById('convChk').textContent=SUB.convert?'✓':'';
+  refresh();
+}
+function renderSubsidy(){
+  const sc=document.getElementById('subSc');
+  if(!isEV()){sc.classList.remove('show');return}
+  sc.classList.add('show');
+  const raw=rawPrice(),nat=getNat(),loc=getLoc(),conv=SUB.convert?1000000:0;
+  const total=nat+loc+conv,after=Math.max(0,raw-total);
+  const reg=LOCAL_SUB.find(r=>r.id===SUB.regionId)||LOCAL_SUB[0];
+  const ns=NAT_SUB[S.carId];
+  const pct=v=>raw>0?Math.min(100,v/raw*100).toFixed(1):0;
+  document.getElementById('subResult').innerHTML=`
+    <div class="sub-res">
+      <div class="sr-row"><span class="sr-lbl">🏛 국비 보조금 <span class="sr-bdg" style="background:#dcfce7;color:#166534">2026 확정</span></span><span class="sr-val">- ${fWon(nat)}</span></div>
+      <div class="sr-row"><span class="sr-lbl">🏙 ${reg.name} 지방비 <span class="sr-bdg" style="background:#fef3c7;color:#92400e">추정</span></span><span class="sr-val">- ${fWon(loc)}</span></div>
+      ${conv>0?`<div class="sr-row"><span class="sr-lbl">🔄 내연차 전환지원금 <span class="sr-bdg" style="background:#dcfce7;color:#166534">신설</span></span><span class="sr-val">- ${fWon(conv)}</span></div>`:''}
+      <div class="sub-bar">
+        <div class="sub-seg" style="width:${pct(after)}%;background:#002c5f"></div>
+        <div class="sub-seg" style="width:${pct(nat)}%;background:#059669"></div>
+        <div class="sub-seg" style="width:${pct(loc)}%;background:#10b981"></div>
+        ${conv>0?`<div class="sub-seg" style="width:${pct(conv)}%;background:#34d399"></div>`:''}
+      </div>
+      <div class="sub-leg">
+        <span><i style="background:#002c5f"></i>실구매가</span>
+        <span><i style="background:#059669"></i>국비</span>
+        <span><i style="background:#10b981"></i>지방비</span>
+        ${conv>0?'<span><i style="background:#34d399"></i>전환지원</span>':''}
+      </div>
+      <div class="sr-div"></div>
+      <div class="sr-tot"><span class="sr-tot-lbl">총 보조금</span><span class="sr-tot-val">- ${fWon(total)}</span></div>
+    </div>
+    <div class="sr-after">
+      <div><div class="al">보조금 적용 후 실구매가</div><div class="av">${fWon(after)}</div></div>
+      <div class="ar"><div class="al">절감액</div><div class="av2">- ${fWon(total)}</div><div class="al" style="margin-top:2px">${reg.name} 기준</div></div>
+    </div>
+    <div class="sub-note">
+      <strong>📋 국비:</strong> ${ns?.note||''}<br>
+      <strong>📍 지방비:</strong> ${reg.note}<br>
+      ${conv>0?'<strong>🔄 전환지원:</strong> 3년↑ 내연차 폐차·매각 후 전기차 구매 시 최대 100만원<br>':''}
+      ${S.carId==='nexo'?'<strong>⚠ 넥쏘:</strong> 수소차 별도 보조금 체계. H2KOREA 또는 지자체 수소팀 확인 필수.<br>':''}
+      <strong>⚠ 주의:</strong> 지방비는 추정치. 확정액은 <a href="https://ev.or.kr" target="_blank" style="color:var(--blue);font-weight:700">ev.or.kr</a>에서 확인하세요.
+    </div>`;
+}
+
+// ════════════ STEP UI ════════════
+function updateStepUI(){
+  const ev=isEV();
+  document.getElementById('finLbl').innerHTML=`<span class="sn">${ev?'STEP 4':'STEP 3'}</span>${ev?'금융 조건 — 보조금 차감 실구매가 기준':'금융 조건'}`;
+  const bb=document.getElementById('evBB');
+  if(ev){
+    bb.style.display='block';
+    const bp=finBase();
+    document.getElementById('evBBVal').textContent=fWon(bp);
+    document.getElementById('evBBSub').textContent=`이 금액 기준으로 선수금·월납입금 계산 | 선수금 ${S.downPct}% = ${fWon(bp*S.downPct/100)}`;
+  } else {
+    bb.style.display='none';
+  }
+  const bp=finBase();
+  document.getElementById('downNote').textContent=`선수금 ${S.downPct}% = ${fWon(bp*S.downPct/100)}${ev?' (현대카드 결제 → 모빌리티 금리 적용)':''}`;
+}
+
+// ════════════ PROGRAMS ════════════
+function getProgs(){
+  const car=CARS[S.carId],P=finBase(),D=P*S.downPct/100;
+  const std=car.rates.std[S.months]||car.rates.std[60],promo=car.promo,res=[];
+  // 표준형
+  {const pr=P-D,mo=ann(pr,std,S.months),int=Math.max(0,mo*S.months-pr);
+   res.push({id:'std',tag:'모빌리티 표준형 할부',name:'표준형 할부',desc:'원금+이자 균등 상환. 현대카드 선수금 1% 이상 결제 시 저금리 적용.',color:PC.std,feat:false,rate:std,rateNote:`모빌리티 ${std}% (현대카드 필요)`,monthly:mo,total:D+mo*S.months,interest:int,residual:0,bd:{down:D,principal:pr,interest:int,residual:0},note:'만기 후 완전 소유',tl:[{t:'계약',c:PC.std,l:'선수금 납입',d:`차량가의 ${S.downPct}% — 현대카드 결제`,a:D},{t:`${S.months}개월`,c:'#0077b6',l:'매월 균등 납입',d:'원금+이자 균등상환',a:mo,isM:true},{t:'만기',c:PC.std,l:'소유권 완성',d:'완전 내 차',a:0}]});}
+  // 유예형/무이자
+  if(promo&&!promo.muijai){
+    const dR=promo.deferRate,dW=P*dR,pR=promo.promoRate[S.months]||promo.promoRate[36];
+    const pr=P-D-dW,mo=ann(pr,pR,S.months),int=Math.max(0,mo*S.months-pr);
+    res.push({id:'defer',tag:'모빌리티 유예형 할부 ★',name:'유예형 할부 (프로모션)',desc:`원금 ${(dR*100).toFixed(0)}% 만기 유예. 월납입 최소화. 만기 반납/재할부 선택.`,color:PC.defer,feat:true,rate:pR,rateNote:`프로모션 ${pR}% (정상 ${std}% → ${pR}%)`,monthly:mo,total:D+mo*S.months+dW,interest:int,residual:dW,bd:{down:D,principal:pr,interest:int,residual:dW},note:`유예율 ${(dR*100).toFixed(0)}% / 반납 or 재할부`,tl:[{t:'계약',c:PC.defer,l:'선수금 납입',d:`${S.downPct}% — 현대카드 결제`,a:D},{t:`${S.months}개월`,c:'#e67e22',l:'저금리 납입',d:'유예 원금 제외, 월부담 최소화',a:mo,isM:true},{t:'만기',c:'#c0392b',l:'유예금 처리',d:'차량 반납 or 재할부/일시상환',a:dW}]});
+  } else if(promo&&promo.muijai){
+    const pr=P-D,mo=ann(pr,0,S.months);
+    res.push({id:'muijai',tag:'모빌리티 표준형 무이자 ★',name:'무이자 할부',desc:'이자 0%. 생산월 조건 200만원 또는 무이자 선택. 그랜저 전용.',color:PC.muijai,feat:true,rate:0,rateNote:'무이자 0% — 그랜저 이달 특별',monthly:mo,total:D+mo*S.months,interest:0,residual:0,bd:{down:D,principal:pr,interest:0,residual:0},note:'최대 60개월 무이자 / 최대 520만원 절감',tl:[{t:'계약',c:PC.muijai,l:'선수금 납입',d:`${S.downPct}%`,a:D},{t:`${S.months}개월`,c:'#059669',l:'무이자 원금 납입',d:'이자 없음 — 원금만 균등',a:mo,isM:true},{t:'만기',c:PC.muijai,l:'소유권 완성',d:'완전 내 차',a:0}]});
+  } else {
+    const dR=S.months===36?.40:S.months===48?.30:.20,dW=P*dR,pr=P-D-dW,mo=ann(pr,std,S.months),int=Math.max(0,mo*S.months-pr);
+    res.push({id:'defer',tag:'모빌리티 유예형 할부',name:'유예형 할부',desc:`원금 ${(dR*100).toFixed(0)}% 만기 유예. 월납입 절감.`,color:PC.defer,feat:false,rate:std,rateNote:`모빌리티 ${std}%`,monthly:mo,total:D+mo*S.months+dW,interest:int,residual:dW,bd:{down:D,principal:pr,interest:int,residual:dW},note:`유예율 ${(dR*100).toFixed(0)}%`,tl:[{t:'계약',c:PC.defer,l:'선수금',d:`${S.downPct}%`,a:D},{t:`${S.months}개월`,c:'#e67e22',l:'납입',d:'유예 원금 제외',a:mo,isM:true},{t:'만기',c:'#c0392b',l:'유예금',d:'반납/재할부',a:dW}]});
+  }
+  // 금융리스
+  {const lr=std+0.5,rR=S.months===36?.40:S.months===48?.30:.20,rW=P*rR,pr=P-D-rW,mo=ann(pr,lr,S.months),int=Math.max(0,mo*S.months-pr);
+   res.push({id:'lease',tag:'현대캐피탈 금융리스',name:'금융리스',desc:'현대캐피탈 명의. 현대카드 불필요. 리스료 전액 사업자 비용처리. 만기 인수·반납.',color:PC.lease,feat:false,rate:lr,rateNote:`현대캐피탈 금융리스 ${lr.toFixed(1)}% (추정)`,monthly:mo,total:D+mo*S.months+rW,interest:int,residual:rW,bd:{down:D,principal:pr,interest:int,residual:rW},note:`잔존가 ${(rR*100).toFixed(0)}% / 인수 or 반납`,tl:[{t:'계약',c:PC.lease,l:'보증금',d:`${S.downPct}% — 현대카드 불필요`,a:D},{t:`${S.months}개월`,c:'#00b894',l:'리스료 납입',d:'이용료+이자, 사업자 비용처리',a:mo,isM:true},{t:'만기',c:'#0077b6',l:'잔존가 처리',d:`인수(${fW(rW)}) or 반납`,a:rW}]});}
+  // 장기렌터카
+  {const rr=std+1.2,pr=P-D,mo=ann(pr,rr,S.months)*1.07,int=Math.max(0,mo*S.months-pr);
+   res.push({id:'rent',tag:'현대캐피탈 장기렌터카',name:'장기렌터카',desc:'현대캐피탈 명의. 번호판 하·허·호. 보험·자동차세 포함. 사업자 전액 비용처리.',color:PC.rent,feat:false,rate:rr,rateNote:`현대캐피탈 장기렌터카 ${rr.toFixed(1)}% (보험·세금 포함 추정)`,monthly:mo,total:D+mo*S.months,interest:int,residual:0,bd:{down:D,principal:pr,interest:int,residual:0},note:'보험·세금 포함 올인원 / 반납',tl:[{t:'계약',c:PC.rent,l:'보증금',d:`${S.downPct}% — 현대카드 불필요`,a:D},{t:`${S.months}개월`,c:'#7c5cbf',l:'렌트료',d:'원금+이자+보험+자동차세 올인원',a:mo,isM:true},{t:'만기',c:'#7c5cbf',l:'차량 반납',d:'신차 교체 or 연장',a:0}]});}
+  return res;
+}
+
+// ════════════ CARD RENDER ════════════
+function renderCards(){
+  const progs=getProgs();window._progs=progs;
+  document.getElementById('pgGrid').innerHTML=progs.map((p,i)=>{
+    const bd=p.bd,tot=bd.down+bd.principal+bd.interest+(bd.residual||0);
+    const pd=v=>tot>0?(v/tot*100).toFixed(1):0,rl=p.rate===0?'무이자 0':p.rate.toFixed(1);
+    return `<div class="pg-card ${p.feat?'feat':''}" onclick="openModal(${i})">
+      ${p.feat?'<div class="feat-bdg">★ 이달 프로모션</div>':''}
+      <div class="pg-top">
+        <div class="pg-tag" style="background:${p.color}18;color:${p.color}">${p.tag}</div>
+        <div class="pg-official" style="color:${p.color}99">${PM[p.id]?.official||''}</div>
+        <div class="pg-name">${p.name}</div>
+        <div class="pg-desc">${p.desc}</div>
+      </div>
+      <div class="pg-div"></div>
+      <div class="pg-body">
+        <div class="rate-row"><div class="rate-big" style="color:${p.color}">${rl}</div><div class="rate-unit">% 연이율</div></div>
+        <div class="rate-note">${p.rateNote}</div>
+        <div class="m-lbl">예상 월 납입금</div>
+        <div class="m-big" style="color:${p.color}">${fM(p.monthly)}<small style="font-size:11px;font-weight:400;color:var(--muted)">/월</small></div>
+        <div class="m-sub">${S.months}개월 기준</div>
+        <div class="mini-bar">
+          <div class="mini-seg" style="width:${pd(bd.down)}%;background:${SC.down}"></div>
+          <div class="mini-seg" style="width:${pd(bd.principal)}%;background:${SC.principal}"></div>
+          <div class="mini-seg" style="width:${pd(bd.interest)}%;background:${SC.interest}"></div>
+          ${bd.residual>0?`<div class="mini-seg" style="width:${pd(bd.residual)}%;background:${SC.residual}"></div>`:''}
+        </div>
+        <div class="drs">
+          <div class="dr"><span class="dk">총 납입 예상</span><span class="dv">${fWon(p.total)}</span></div>
+          <div class="dr"><span class="dk">이자·수수료</span><span class="dv ${p.interest>0?'dv-r':'dv-g'}">${p.interest>0?'+':''}${fWon(p.interest)}</span></div>
+          ${p.residual>0?`<div class="dr"><span class="dk">만기 잔존금</span><span class="dv dv-o">${fWon(p.residual)}</span></div>`:''}
+        </div>
+        <div class="tap-hint">👆 탭 → 월 납입금 구성 상세</div>
+      </div></div>`;
+  }).join('');
+}
+
+// ════════════ CHART ════════════
+function drawChart(){
+  const progs=window._progs||getProgs();
+  const cv=document.getElementById('chart');
+  const dpr=window.devicePixelRatio||1,W=cv.parentElement.offsetWidth-44,H=180;
+  cv.style.width=W+'px';cv.style.height=H+'px';cv.width=W*dpr;cv.height=H*dpr;
+  const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);ctx.clearRect(0,0,W,H);
+  const maxM=Math.max(...progs.map(p=>p.monthly));
+  const pad={t:14,r:14,b:40,l:14},cw=W-pad.l-pad.r,ch=H-pad.t-pad.b,n=progs.length,bw=Math.min(52,cw/n*.5);
+  for(let i=0;i<=4;i++){const y=pad.t+ch/4*i;ctx.strokeStyle='rgba(220,228,236,.8)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(pad.l+cw,y);ctx.stroke()}
+  progs.forEach((p,i)=>{
+    const cx=pad.l+(i+.5)*cw/n,bh=(p.monthly/maxM)*ch*.88,x=cx-bw/2,y=pad.t+ch-bh;
+    ctx.fillStyle='rgba(0,0,0,.04)';rr(ctx,x+2,y+2,bw,bh,5);ctx.fill();
+    ctx.fillStyle=p.feat?p.color:p.color+'bb';rr(ctx,x,y,bw,bh,5);ctx.fill();
+    if(bh>26){ctx.fillStyle='rgba(255,255,255,.9)';ctx.font=`700 10.5px DM Mono,monospace`;ctx.textAlign='center';ctx.fillText(Math.round(p.monthly/10000)+'만',cx,y+16)}
+    ctx.fillStyle=p.feat?'#d97706':'#7a8499';ctx.font=`600 9.5px Noto Sans KR,sans-serif`;ctx.textAlign='center';
+    ctx.fillText(p.name.replace('(프로모션)','').trim(),cx,H-8);
+    if(p.feat){ctx.fillStyle='#f59e0b';ctx.font=`900 11px sans-serif`;ctx.fillText('★',cx,y-6)}
+  });
+  document.getElementById('legend').innerHTML=`<div class="ld"><div class="ldot" style="background:#d97706"></div>★ 이달 프로모션</div><div class="ld"><div class="ldot" style="background:#002c5fbb"></div>일반</div>`;
+}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h);ctx.lineTo(x,y+h);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath()}
+
+// ════════════ MODAL ════════════
+let M = { progIdx: 0, downPct: 20, months: 36 };
+
+// S 상태를 건드리지 않고 특정 조건으로 프로그램 계산
+function calcProgsFor(downPct, months) {
+  const car = CARS[S.carId];
+  const P = finBase();  // 보조금은 현재 S 기준 (변경 없음)
+  const D = P * downPct / 100;
+  const std = car.rates.std[months] || car.rates.std[60];
+  const promo = car.promo;
+  const res = [];
+
+  // 표준형
+  { const pr=P-D, mo=ann(pr,std,months), int=Math.max(0,mo*months-pr);
+    res.push({id:'std',feat:false,color:PC.std,rate:std,monthly:mo,total:D+mo*months,interest:int,residual:0,
+      bd:{down:D,principal:pr,interest:int,residual:0},
+      tl:[{t:'계약',c:PC.std,l:'선수금 납입',d:`차량가의 ${downPct}% — 현대카드 결제`,a:D},
+          {t:`${months}개월`,c:'#0077b6',l:'매월 균등 납입',d:'원금+이자 균등상환',a:mo,isM:true},
+          {t:'만기',c:PC.std,l:'소유권 완성',d:'완전 내 차',a:0}]}); }
+
+  // 유예형/무이자
+  if(promo && !promo.muijai){
+    const dR=promo.deferRate, dW=P*dR, pR=promo.promoRate[months]||promo.promoRate[36];
+    const pr=P-D-dW, mo=ann(pr,pR,months), int=Math.max(0,mo*months-pr);
+    res.push({id:'defer',feat:true,color:PC.defer,rate:pR,monthly:mo,total:D+mo*months+dW,interest:int,residual:dW,
+      bd:{down:D,principal:pr,interest:int,residual:dW},
+      tl:[{t:'계약',c:PC.defer,l:'선수금 납입',d:`${downPct}% — 현대카드 결제`,a:D},
+          {t:`${months}개월`,c:'#e67e22',l:'저금리 납입',d:'유예 원금 제외, 월부담 최소화',a:mo,isM:true},
+          {t:'만기',c:'#c0392b',l:`유예금 처리`,d:'차량 반납 or 재할부/일시상환',a:dW}]});
+  } else if(promo && promo.muijai){
+    const pr=P-D, mo=ann(pr,0,months);
+    res.push({id:'muijai',feat:true,color:PC.muijai,rate:0,monthly:mo,total:D+mo*months,interest:0,residual:0,
+      bd:{down:D,principal:pr,interest:0,residual:0},
+      tl:[{t:'계약',c:PC.muijai,l:'선수금 납입',d:`${downPct}%`,a:D},
+          {t:`${months}개월`,c:'#059669',l:'무이자 원금 납입',d:'이자 없음 — 원금만 균등',a:mo,isM:true},
+          {t:'만기',c:PC.muijai,l:'소유권 완성',d:'완전 내 차',a:0}]});
+  } else {
+    const dR=months===36?.40:months===48?.30:.20, dW=P*dR, pr=P-D-dW, mo=ann(pr,std,months), int=Math.max(0,mo*months-pr);
+    res.push({id:'defer',feat:false,color:PC.defer,rate:std,monthly:mo,total:D+mo*months+dW,interest:int,residual:dW,
+      bd:{down:D,principal:pr,interest:int,residual:dW},
+      tl:[{t:'계약',c:PC.defer,l:'선수금',d:`${downPct}%`,a:D},
+          {t:`${months}개월`,c:'#e67e22',l:'납입',d:'유예 원금 제외',a:mo,isM:true},
+          {t:'만기',c:'#c0392b',l:'유예금',d:'반납/재할부',a:dW}]});
+  }
+
+  // 금융리스
+  { const lr=std+0.5, rR=months===36?.40:months===48?.30:.20, rW=P*rR, pr=P-D-rW, mo=ann(pr,lr,months), int=Math.max(0,mo*months-pr);
+    res.push({id:'lease',feat:false,color:PC.lease,rate:lr,monthly:mo,total:D+mo*months+rW,interest:int,residual:rW,
+      bd:{down:D,principal:pr,interest:int,residual:rW},
+      tl:[{t:'계약',c:PC.lease,l:'보증금',d:`${downPct}% — 현대카드 불필요`,a:D},
+          {t:`${months}개월`,c:'#00b894',l:'리스료 납입',d:'이용료+이자, 사업자 비용처리',a:mo,isM:true},
+          {t:'만기',c:'#0077b6',l:'잔존가 처리',d:`인수(${fW(rW)}) or 반납`,a:rW}]}); }
+
+  // 장기렌터카
+  { const rr=std+1.2, pr=P-D, mo=ann(pr,rr,months)*1.07, int=Math.max(0,mo*months-pr);
+    res.push({id:'rent',feat:false,color:PC.rent,rate:rr,monthly:mo,total:D+mo*months,interest:int,residual:0,
+      bd:{down:D,principal:pr,interest:int,residual:0},
+      tl:[{t:'계약',c:PC.rent,l:'보증금',d:`${downPct}% — 현대카드 불필요`,a:D},
+          {t:`${months}개월`,c:'#7c5cbf',l:'렌트료',d:'원금+이자+보험+자동차세 올인원',a:mo,isM:true},
+          {t:'만기',c:'#7c5cbf',l:'차량 반납',d:'신차 교체 or 연장',a:0}]}); }
+
+  return res;
+}
+
+function openModal(idx){
+  M.progIdx = idx;
+  M.downPct = S.downPct;
+  M.months  = S.months;
+
+  const p = window._progs[idx];
+  document.getElementById('mTitle').textContent    = `${p.name} — 월 납입금 구성`;
+  document.getElementById('mOfficial').textContent = PM[p.id]?.official || '';
+
+  document.getElementById('mDownSlider').value     = M.downPct;
+  document.getElementById('mDownDisp').textContent = `${M.downPct}%`;
+  document.querySelectorAll('.m-ptab').forEach(t =>
+    t.classList.toggle('active', parseInt(t.dataset.m) === M.months)
+  );
+
+  renderModalContent();
+
+  document.getElementById('mbg').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function mCtrlChange(){
+  M.downPct = parseInt(document.getElementById('mDownSlider').value);
+  document.getElementById('mDownDisp').textContent = `${M.downPct}%`;
+  renderModalContent();
+  // 메인 화면 동기화
+  S.downPct = M.downPct;
+  document.getElementById('downSlider').value = M.downPct;
+  document.getElementById('downDisp').textContent = `${M.downPct}%`;
+  refresh();
+}
+
+function mPeriodChange(el){
+  document.querySelectorAll('.m-ptab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  M.months = parseInt(el.dataset.m);
+  renderModalContent();
+  // 메인 화면 동기화
+  S.months = M.months;
+  document.querySelectorAll('.period-tab').forEach(t =>
+    t.classList.toggle('active', parseInt(t.dataset.m) === M.months)
+  );
+  refresh();
+}
+
+function renderModalContent(){
+  // S 상태 변경 없이 전용 계산 함수 사용
+  const progs = calcProgsFor(M.downPct, M.months);
+  const p = progs[M.progIdx];
+  if(!p) return;
+  const bd = p.bd;
+
+  const segs = [
+    {l:'선수금',       v:bd.down,      c:SC.down},
+    {l:'원금 납입',    v:bd.principal, c:SC.principal},
+    {l:'이자·수수료',  v:bd.interest,  c:SC.interest},
+  ];
+  if(bd.residual > 0) segs.push({l:'만기 잔존금', v:bd.residual, c:SC.residual});
+  const tot = segs.reduce((a,s) => a + s.v, 0);
+
+  // 헤더 갱신
+  document.getElementById('mSub').textContent =
+    `${CARS[S.carId].trims[S.trimIdx].name} · 기준가 ${fWon(finBase())} · 선수금 ${M.downPct}% · ${M.months}개월`;
+  document.getElementById('mDownNote').textContent =
+    `= ${fWon(bd.down)}${isEV() ? ' (현대카드 결제 → 모빌리티 금리)' : ''}`;
+
+  // Total pill
+  document.getElementById('mPill').innerHTML = `
+    <div class="tp-l">
+      <div class="lbl">예상 월 납입금</div>
+      <div class="val">${fM(p.monthly)}<span style="font-size:13px;opacity:.6">/월</span></div>
+      <div class="val-sub">${M.months}개월 · 선수금 ${M.downPct}%</div>
+    </div>
+    <div class="tp-r">
+      <div class="lbl">총 납입 예상액</div>
+      <div class="val">${fWon(p.total)}</div>
+      <div class="sub">${M.months}개월 합계</div>
+    </div>`;
+
+  // Labeled stack bar + 금액 카드
+  const stackHTML = segs.map(s => {
+    const pct = tot > 0 ? s.v / tot * 100 : 0;
+    return `<div class="ss" style="width:${pct.toFixed(1)}%;background:${s.c}"><span>${pct > 8 ? s.l : ''}</span></div>`;
+  }).join('');
+
+  const legendHTML = segs.map(s => {
+    const pct = tot > 0 ? (s.v / tot * 100).toFixed(1) : '0.0';
+    return `<div class="sl-item">
+      <div class="sl-top">
+        <div class="sl-dot" style="background:${s.c}"></div>
+        <span class="sl-name">${s.l}</span>
+        <span class="sl-pct">${pct}%</span>
+      </div>
+      <div class="sl-amt" style="color:${s.c}">${fWon(s.v)}</div>
+    </div>`;
+  }).join('');
+
+  // Donut
+  const r=50, CX=62, CY=62, st=20, ci=2*Math.PI*r; let off=0;
+  const circs = segs.filter(s => s.v > 0).map(s => {
+    const d = s.v / tot * ci;
+    const e = `<circle cx="${CX}" cy="${CY}" r="${r}" fill="none" stroke="${s.c}" stroke-width="${st}" stroke-dasharray="${d.toFixed(2)} ${(ci-d).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 ${CX} ${CY})"/>`;
+    off += d; return e;
+  });
+
+  // Timeline
+  const tlHTML = p.tl.map(t => `
+    <div class="tl-row">
+      <div class="tl-l">${t.t}</div>
+      <div class="tl-line" style="height:72px"><div class="tl-dot" style="background:${t.c}"></div></div>
+      <div class="tl-r">
+        <div class="tl-lbl">${t.l}</div>
+        <div class="tl-desc">${t.d}</div>
+        ${t.a > 0 ? `<div class="tl-amt" style="color:${t.c}">${t.isM ? `월 ${fM(t.a)}` : fWon(t.a)}</div>` : ''}
+      </div>
+    </div>`).join('');
+
+  const tips = {
+    std:   '<strong>추천:</strong> 소유 선호 개인. 균등 상환 후 완전 내 차. 현대카드 선수금 결제 필수.',
+    defer: '<strong>추천:</strong> EV 월부담 최소화. 만기 유예금 처리(반납/재할부) 계획 미리 준비.',
+    muijai:'<strong>추천:</strong> 그랜저 이달 구매자. 무이자로 최대 520만원 절감.',
+    lease: '<strong>추천:</strong> 개인사업자·법인. 리스료 전액 비용처리, 세금 절감.',
+    rent:  '<strong>추천:</strong> 관리 편의 원하는 법인. 보험·세금 포함 원스톱. 번호판 하·허·호.',
+  };
+
+  document.getElementById('mBreakdown').innerHTML = `
+    <div class="blk-ttl">💰 납입금 구성</div>
+    <div class="stack-wrap">
+      <div class="stack">${stackHTML}</div>
+      <div class="stack-legend">${legendHTML}</div>
+    </div>
+    <div class="donut-wrap">
+      <svg class="donut-svg" width="124" height="124" viewBox="0 0 124 124">
+        <circle cx="${CX}" cy="${CY}" r="${r}" fill="none" stroke="var(--border)" stroke-width="${st}"/>
+        ${circs.join('')}
+        <text x="${CX}" y="${CY-4}" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="DM Mono,monospace">이자</text>
+        <text x="${CX}" y="${CY+11}" text-anchor="middle" font-size="14" font-weight="700" fill="${SC.interest}" font-family="DM Mono,monospace">${bd.interest > 0 ? ((bd.interest/tot)*100).toFixed(0)+'%' : '0%'}</text>
+      </svg>
+      <div class="dl">
+        ${segs.map(s => `<div class="dl-row">
+          <div class="dl-left"><div class="dl-dot" style="background:${s.c}"></div>${s.l}<span class="dl-pct">${tot>0?((s.v/tot)*100).toFixed(1):0}%</span></div>
+          <div class="dl-val" style="color:${s.c}">${fWon(s.v)}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="tl-ttl">📅 납입 타임라인</div>
+    <div>${tlHTML}</div>
+    <div class="smart-tip">💡 ${tips[p.id] || ''}</div>`;
+}
+
+function closeMBG(e){ if(e.target === document.getElementById('mbg')) closeModal(); }
+function closeModal(){ document.getElementById('mbg').classList.remove('open'); document.body.style.overflow = ''; }
+
+// ════════════ TRIM/OPT/PRICE ════════════
+function renderCarTabs(){document.querySelectorAll('.car-tab').forEach(t=>t.classList.toggle('active',t.dataset.id===S.carId))}
+function renderTrims(){
+  const car=CARS[S.carId];
+  document.getElementById('typeTag').textContent=`[${car.type}]`;
+  document.getElementById('trimCount').textContent=`${car.trims.length}종`;
+  document.getElementById('trimList').innerHTML=car.trims.map((t,i)=>
+    `<div class="trim-row ${i===S.trimIdx?'active':''}" onclick="selTrim(${i})"><span class="tn">${t.name}</span><span class="tp">₩${t.price.toLocaleString()}만</span></div>`
+  ).join('');
+  renderOpts();
+}
+function selTrim(i){S.trimIdx=i;S.opts=[];renderTrims();refresh()}
+function renderOpts(){
+  const opts=CARS[S.carId].trims[S.trimIdx].opts||[];
+  document.getElementById('optNote').textContent=opts.length?`${opts.length}개 선택 가능`:'';
+  document.getElementById('optList').innerHTML=opts.length?opts.map((o,i)=>
+    `<div class="opt-row ${S.opts.includes(i)?'selected':''}" onclick="toggleOpt(${i})"><span class="on">${o.n}</span><span class="op">+${o.p}만</span></div>`
+  ).join(''):'<div class="opt-empty">선택 옵션 없음</div>';
+}
+function toggleOpt(i){S.opts.includes(i)?S.opts.splice(S.opts.indexOf(i),1):S.opts.push(i);renderOpts();refresh()}
+function renderPriceBar(){
+  const trim=CARS[S.carId].trims[S.trimIdx];
+  const optSum=S.opts.reduce((a,i)=>{const o=trim.opts[i];return a+(o?o.p:0)},0);
+  document.getElementById('pbTrim').textContent=`₩${trim.price.toLocaleString()}만`;
+  document.getElementById('pbOpt').textContent=optSum?`+${optSum.toLocaleString()}만`:'없음';
+  document.getElementById('pbTotalLbl').textContent=isEV()?'차량 정가 (보조금 전)':'최종 차량가';
+  document.getElementById('pbTotal').textContent=`₩${(trim.price+optSum).toLocaleString()}만`;
+}
+function renderPromo(){
+  const car=CARS[S.carId],el=document.getElementById('promoBox');
+  if(!car.promo){el.classList.remove('on');return}
+  document.getElementById('pnTitle').textContent=car.promo.title;
+  document.getElementById('pnBody').innerHTML=car.promo.items.map(i=>`<div class="pn-item">• ${i}</div>`).join('');
+  el.classList.add('on');
+}
+
+// ════════════ MASTER REFRESH ════════════
+function refresh(){
+  renderPriceBar();
+  renderSubsidy();
+  updateStepUI();
+  renderCards();
+  drawChart();
+}
+
+// ════════════ EVENTS ════════════
+document.getElementById('carTabs').addEventListener('click',e=>{
+  const t=e.target.closest('.car-tab');if(!t)return;
+  S.carId=t.dataset.id;S.trimIdx=0;S.opts=[];
+  renderCarTabs();renderTrims();renderPromo();refresh();
+});
+document.getElementById('downSlider').addEventListener('input',function(){
+  S.downPct=parseInt(this.value);
+  document.getElementById('downDisp').textContent=`${S.downPct}%`;
+  refresh();
+});
+document.getElementById('periodTabs').addEventListener('click',e=>{
+  const t=e.target.closest('.period-tab');if(!t)return;
+  document.querySelectorAll('.period-tab').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');S.months=parseInt(t.dataset.m);refresh();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+// ════════════ INIT ════════════
+renderRgTabs();
+renderCarTabs();
+renderTrims();
+renderPromo();
+refresh();
+window.addEventListener('resize',()=>{clearTimeout(window._rt);window._rt=setTimeout(drawChart,80)});
+</script>
+</body>
+</html>
